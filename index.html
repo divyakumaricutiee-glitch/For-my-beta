@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Betaaa ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div id="heartContainer"></div>
+
+<!-- Sparkles -->
+
+<div id="sparkles"></div>
+
+<!-- ===================== -->
+<!-- WELCOME SCREEN -->
+<!-- ===================== -->
+
+<section id="welcomeScreen">
+
+<div class="glass">
+
+<h1 class="heading">
+
+Betaaa ❤️
+
+</h1>
+
+<p class="intro">
+
+Before you continue...
+
+<br><br>
+
+I have a tiny challenge for you.
+
+<br>
+
+Let's see if you can guess
+
+how much I love you.
+
+🥹🤍
+
+</p>
+
+<button id="startButton">
+
+Start Challenge 💕
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ===================== -->
+<!-- GAME SCREEN -->
+<!-- ===================== -->
+
+<section id="gameScreen" class="hidden">
+
+<div class="glass gameCard">
+
+<h2>
+
+How much do you think I love you?
+
+❤️
+
+</h2>
+
+<p>
+
+Drag the heart and lock your answer.
+
+</p>
+
+<div class="sliderWrapper">
+
+<span>
+
+0%
+
+</span>
+
+<input
+
+type="range"
+
+id="loveSlider"
+
+min="0"
+
+max="100"
+
+value="50"
+
+>
+
+<span>
+
+100%
+
+</span>
+
+</div>
+
+<div id="percentage">
+
+50%
+
+</div>
+
+<div class="lives">
+
+<span id="life1">
+
+❤️
+
+</span>
+
+<span id="life2">
+
+❤️
+
+</span>
+
+<span id="life3">
+
+❤️
+
+</span>
+
+</div>
+
+<button id="guessButton">
+
+This is my Final Answer ❤️
+
+</button>
+
+<p id="responseText">
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ===================== -->
+<!-- EXPLOSION SCREEN -->
+<!-- ===================== -->
+
+<section
+
+id="explosionScreen"
+
+class="hidden"
+
+>
+
+<div id="explosionBar">
+
+<div id="barFill">
+
+</div>
+
+</div>
+
+<div id="overflowText">
+
+Calculating...
+
+</div>
+
+</section>
+
+<!-- ===================== -->
+<!-- ENDING -->
+<!-- ===================== -->
+
+<section
+
+id="endingScreen"
+
+class="hidden"
+
+>
+
+<div class="endingCard">
+
+<h1>
+
+Nothing is enough
+
+to define
+
+my love
+
+for you.
+
+❤️
+
+</h1>
+
+<div class="infinity">
+
+∞
+
+</div>
+
+<p class="endingText">
+
+Even 100%
+
+wasn't enough.
+
+No number.
+
+No percentage.
+
+No words.
+
+Nothing could ever
+
+describe
+
+how much
+
+you mean
+
+to me.
+
+Because
+
+my love
+
+has
+
+no end.
+
+♾️❤️
+
+</p>
+
+<button id="lastButton">
+
+One Last Thing...
+
+💕
+  </button>
+
+</div>
+
+</section>
+
+<!-- ===================== -->
+<!-- SECRET LOVE LETTER -->
+<!-- ===================== -->
+
+<section
+id="loveLetter"
+class="hidden"
+>
+
+<div class="letterCard">
+
+<h2>
+
+For You,
+Betaaa ❤️
+
+</h2>
+
+<p>
+
+You know...
+
+This whole game was unfair.
+
+Because there was never a correct answer.
+
+Not 10%.
+
+Not 50%.
+
+Not even 100%.
+
+Because my love for you isn't something
+that can be measured.
+
+Every single day,
+
+I somehow end up loving you
+even more than yesterday.
+
+Thank you for making me smile.
+
+Thank you for being my safe place.
+
+Thank you for existing.
+
+And if I could choose again...
+
+I'd still choose you.
+
+Every.
+
+Single.
+
+Time.
+
+❤️
+
+</p>
+
+<div class="signature">
+
+Forever yours,
+
+🤍
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================== -->
+<!-- AUDIO (Optional) -->
+<!-- ===================== -->
+
+<audio id="bgMusic" loop>
+
+<source src="assets/music.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- ===================== -->
+<!-- HEART PARTICLES -->
+<!-- ===================== -->
+
+<div id="particleContainer"></div>
+
+<!-- ===================== -->
+<!-- CONFETTI -->
+<!-- ===================== -->
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ===================== -->
+<!-- JAVASCRIPT -->
+<!-- ===================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+/* ===========================
+   GOOGLE FONT STYLES
+=========================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Nunito',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ffd9ec,#ffeef7,#f4dfff);
+
+min-height:100vh;
+
+overflow:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+transition:1.5s;
+
+}
+
+/* Romantic mode */
+
+body.romantic{
+
+background:linear-gradient(135deg,#ff5f8a,#ff7eb3,#ff4d6d);
+
+}
+
+/* Floating Hearts Container */
+
+#heartContainer{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:1;
+
+}
+
+/* Sparkles */
+
+#sparkles{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:2;
+
+}
+
+/* Sections */
+
+section{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+/* Glass Card */
+
+.glass,
+.endingCard,
+.letterCard{
+
+background:rgba(255,255,255,.35);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+padding:35px;
+
+max-width:430px;
+
+width:95%;
+
+box-shadow:
+
+0 20px 40px rgba(255,105,180,.2);
+
+border:2px solid rgba(255,255,255,.4);
+
+z-index:10;
+
+text-align:center;
+
+}
+
+/* Headings */
+
+.heading{
+
+font-family:'Pacifico',cursive;
+
+font-size:3rem;
+
+color:#ff4d88;
+
+margin-bottom:20px;
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+h2{
+
+color:#ff4d88;
+
+margin-bottom:15px;
+
+}
+
+.intro,
+p{
+
+font-size:1.08rem;
+
+line-height:1.8;
+
+color:#555;
+
+}
+
+/* Buttons */
+
+button{
+
+margin-top:25px;
+
+padding:15px 28px;
+
+border:none;
+
+border-radius:999px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:700;
+
+background:linear-gradient(90deg,#ff74a4,#ff9dc5);
+
+color:white;
+
+box-shadow:0 10px 25px rgba(255,105,180,.35);
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px) scale(1.05);
+
+box-shadow:0 15px 30px rgba(255,105,180,.45);
+
+}
+
+/* Slider */
+
+.sliderWrapper{
+
+margin-top:35px;
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+#loveSlider{
+
+width:100%;
+
+accent-color:#ff5f9e;
+
+}
+
+#percentage{
+
+margin-top:18px;
+
+font-size:2rem;
+
+font-weight:800;
+
+color:#ff4d88;
+
+}
+
+.lives{
+
+font-size:2rem;
+
+margin:25px 0;
+
+letter-spacing:8px;
+
+}
+
+#responseText{
+
+margin-top:18px;
+
+font-weight:700;
+
+color:#ff4d88;
+
+min-height:35px;
+
+}
+/* ===========================
+   ENDING SCREEN
+=========================== */
+
+.endingCard{
+
+animation:fadeUp 1s ease;
+
+}
+
+.endingCard h1{
+
+font-family:'Pacifico',cursive;
+
+font-size:2.6rem;
+
+color:white;
+
+text-shadow:0 0 18px rgba(255,255,255,.45);
+
+margin-bottom:25px;
+
+}
+
+.endingText{
+
+font-size:1.1rem;
+
+line-height:2;
+
+color:white;
+
+margin-top:20px;
+
+}
+
+.infinity{
+
+font-size:7rem;
+
+font-weight:bold;
+
+color:white;
+
+animation:pulse 2s infinite;
+
+margin-top:10px;
+
+}
+
+/* ===========================
+   LOVE LETTER
+=========================== */
+
+.letterCard h2{
+
+font-family:'Pacifico',cursive;
+
+font-size:2.2rem;
+
+color:#ff4d88;
+
+margin-bottom:25px;
+
+}
+
+.signature{
+
+margin-top:35px;
+
+font-size:1.3rem;
+
+font-weight:700;
+
+color:#ff4d88;
+
+}
+
+/* ===========================
+   EXPLOSION BAR
+=========================== */
+
+#explosionBar{
+
+width:80%;
+
+height:34px;
+
+background:white;
+
+border-radius:999px;
+
+overflow:hidden;
+
+box-shadow:0 0 20px rgba(255,255,255,.4);
+
+}
+
+#barFill{
+
+height:100%;
+
+width:0%;
+
+background:linear-gradient(90deg,#ff7eb3,#ff4d88);
+
+transition:width .4s linear;
+
+}
+
+#overflowText{
+
+margin-top:30px;
+
+font-size:1.6rem;
+
+font-weight:800;
+
+color:white;
+
+text-align:center;
+
+}
+
+/* ===========================
+   FLOATING HEART
+=========================== */
+
+.heart{
+
+position:absolute;
+
+font-size:22px;
+
+animation:rise linear forwards;
+
+opacity:.8;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes rise{
+
+0%{
+
+transform:translateY(120vh) scale(.6);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes shake{
+
+0%{transform:translateX(-2px);}
+25%{transform:translateX(2px);}
+50%{transform:translateX(-2px);}
+75%{transform:translateX(2px);}
+100%{transform:translateX(0);}
+
+}
+
+.shake{
+
+animation:shake .25s infinite;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:600px){
+
+.heading{
+
+font-size:2.4rem;
+
+}
+
+.glass,
+.endingCard,
+.letterCard{
+
+padding:25px;
+
+}
+
+.endingCard h1{
+
+font-size:2rem;
+
+}
+
+.infinity{
+
+font-size:5rem;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}
+// ==============================
+// BETAAA LOVE GAME ❤️
+// Part 1
+// ==============================
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const gameScreen = document.getElementById("gameScreen");
+const explosionScreen = document.getElementById("explosionScreen");
+const endingScreen = document.getElementById("endingScreen");
+const loveLetter = document.getElementById("loveLetter");
+
+const startButton = document.getElementById("startButton");
+const guessButton = document.getElementById("guessButton");
+const lastButton = document.getElementById("lastButton");
+
+const slider = document.getElementById("loveSlider");
+const percentage = document.getElementById("percentage");
+const responseText = document.getElementById("responseText");
+
+const barFill = document.getElementById("barFill");
+const overflowText = document.getElementById("overflowText");
+
+const life1 = document.getElementById("life1");
+const life2 = document.getElementById("life2");
+const life3 = document.getElementById("life3");
+
+let attempts = 0;
+
+const replies = [
+
+"Aww... that's adorable. 🥹❤️ But still not enough.",
+
+"Still too small, Betaaa. 💕",
+
+"You really thought my love could fit inside this tiny bar? ❤️"
+
+];
+
+// ----------------------------
+// Slider updates percentage
+// ----------------------------
+
+slider.addEventListener("input",()=>{
+
+percentage.innerHTML=slider.value+"%";
+
+});
+
+// ----------------------------
+// Start Game
+// ----------------------------
+
+startButton.addEventListener("click",()=>{
+
+welcomeScreen.classList.add("hidden");
+
+gameScreen.classList.remove("hidden");
+
+createHearts();
+
+});
+
+// ----------------------------
+// Guess Button
+// ----------------------------
+
+guessButton.addEventListener("click",()=>{
+
+responseText.innerHTML=replies[attempts];
+
+attempts++;
+
+if(attempts===1){
+
+life3.innerHTML="🤍";
+
+}
+
+else if(attempts===2){
+
+life2.innerHTML="🤍";
+
+}
+
+else if(attempts===3){
+
+life1.innerHTML="🤍";
+
+setTimeout(startExplosion,1200);
+
+}
+
+});
+
+// ----------------------------
+// Floating Hearts
+// ----------------------------
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+document.getElementById("heartContainer").appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+},350);
+
+}
+// ==============================
+// PART 2 - LOVE OVERFLOW
+// ==============================
+
+function startExplosion(){
+
+gameScreen.classList.add("hidden");
+explosionScreen.classList.remove("hidden");
+
+let progress = 0;
+
+const loading = setInterval(()=>{
+
+progress += 2;
+
+barFill.style.width = progress + "%";
+
+overflowText.innerHTML = "Calculating your answer...";
+
+if(progress >= 100){
+
+clearInterval(loading);
+
+overflowSequence();
+
+}
+
+},40);
+
+}
+
+function overflowSequence(){
+
+const messages = [
+
+"100% ❤️",
+
+"110% ❤️",
+
+"150% ❤️",
+
+"250% ❤️",
+
+"500% ❤️",
+
+"999999999% ❤️",
+
+"∞",
+
+"ERROR",
+
+"LOVE OVERFLOW"
+
+];
+
+let i = 0;
+
+const sequence = setInterval(()=>{
+
+overflowText.innerHTML = messages[i];
+
+i++;
+
+if(i >= messages.length){
+
+clearInterval(sequence);
+
+explode();
+
+}
+
+},700);
+
+}
+
+function explode(){
+
+barFill.style.width="100%";
+
+document.getElementById("explosionBar").classList.add("shake");
+
+for(let i=0;i<120;i++){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💖","💕","💗","💞"][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.fontSize=(15+Math.random()*35)+"px";
+
+heart.style.animationDuration=(2+Math.random()*2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},4000);
+
+}
+
+setTimeout(()=>{
+
+showEnding();
+
+},2500);
+
+}
+
+function showEnding(){
+
+explosionScreen.classList.add("hidden");
+
+document.body.classList.add("romantic");
+
+endingScreen.classList.remove("hidden");
+
+}
+  // ==============================
+// PART 3 - FINAL LETTER & EASTER EGG
+// ==============================
+
+// One Last Thing button
+lastButton.addEventListener("click",()=>{
+
+endingScreen.classList.add("hidden");
+
+loveLetter.classList.remove("hidden");
+
+});
+
+// ----------------------------
+// Secret Easter Egg
+// Tap "Betaaa ❤️" 7 times
+// ----------------------------
+
+const title=document.querySelector(".heading");
+
+let secretClicks=0;
+
+title.addEventListener("click",()=>{
+
+secretClicks++;
+
+if(secretClicks>=7){
+
+alert(
+"You found the secret! 💖\n\n" +
+"I love you, silly. 🥹❤️\n\n" +
+"Now come here and give me a hug. 🤍"
+);
+
+secretClicks=0;
+
+}
+
+});
+
+//
